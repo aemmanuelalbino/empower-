@@ -1,606 +1,236 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Empower Generations International (EGI)</title>
-<style>
-:root{
---green:#1f7a4d; --green-dark:#145c39; --green-deep:#0b3d26;
---leaf:#7ac143; --yellow:#f5c518; --mint:#e4f2e9;
---bg:#edf6f0; --text:#16241c; --muted:#54685c;
---radius:14px; --shadow:0 6px 24px rgba(11,61,38,.14);
-}
-*{box-sizing:border-box;margin:0;padding:0}
-body{font-family:"Segoe UI",system-ui,-apple-system,sans-serif;color:var(--text);
-background:var(--bg);line-height:1.65}
-img{display:block;max-width:100%}
-a{color:inherit}
-
-/* ---------- HEADER ---------- */
-.site-header{position:sticky;top:0;z-index:99;background:#fff;border-bottom:4px solid var(--yellow);
-display:flex;align-items:center;justify-content:space-between;gap:1rem;
-padding:.6rem 1.4rem;flex-wrap:wrap}
-.logo{display:flex;align-items:center;gap:.75rem;text-decoration:none}
-.logo-svg{width:52px;height:auto;flex:none}
-.logo-text strong{display:block;color:var(--green-deep);font-size:.95rem;line-height:1.15}
-.logo-text span{font-size:.72rem;color:var(--muted);font-style:italic}
-.main-nav ul{list-style:none;display:flex;flex-wrap:wrap;gap:.1rem}
-.main-nav li{position:relative}
-.main-nav a{display:block;text-decoration:none;font-size:.86rem;font-weight:600;
-color:var(--green-deep);padding:.5rem .62rem;border-radius:8px;transition:.18s}
-.main-nav a:hover,.main-nav a.active{background:var(--mint);color:var(--green-dark)}
-.dropdown{display:none;position:absolute;top:100%;left:0;min-width:235px;background:#fff;
-border:1px solid #d8e8de;border-top:3px solid var(--yellow);border-radius:10px;
-box-shadow:var(--shadow);padding:.4rem;z-index:100}
-.has-dropdown:hover .dropdown{display:block}
-.dropdown a{font-weight:500;font-size:.84rem}
-.nav-toggle{display:none;font-size:1.6rem;background:none;border:none;
-color:var(--green-deep);cursor:pointer}
-
-/* ---------- HERO ---------- */
-.hero{position:relative;color:#fff;text-align:center;
-padding:4.6rem 1.4rem 2rem;overflow:hidden;
-background:linear-gradient(150deg,var(--green-deep) 0%,var(--green-dark) 45%,var(--green) 100%)}
-.hero > *{position:relative;z-index:2}
-.hero h1{font-size:clamp(1.9rem,4.4vw,3.05rem);line-height:1.18;margin-bottom:1rem;
-text-shadow:0 3px 18px rgba(0,0,0,.35)}
-.hero p{max-width:640px;margin:0 auto 1.9rem;font-size:1.06rem;opacity:.95}
-.hero-actions{display:flex;gap:.8rem;justify-content:center;flex-wrap:wrap;margin-bottom:2rem}
-.hero-stats{display:flex;justify-content:center;gap:3rem;flex-wrap:wrap;margin-bottom:2rem}
-.stat strong{display:block;font-size:2.2rem;color:var(--yellow);line-height:1}
-.stat span{font-size:.78rem;letter-spacing:.07em;text-transform:uppercase;opacity:.9}
-
-/* ---------- HERO MARQUEE ---------- */
-.marquee-wrap{
-position:relative;z-index:2;overflow:hidden;width:100%;
-margin-top:.5rem;
-mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);
--webkit-mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);
-}
-.marquee{display:flex;gap:.8rem;width:max-content;animation:scroll 32s linear infinite}
-.marquee:hover{animation-play-state:paused}
-.marquee img{
-width:220px;height:140px;object-fit:cover;border-radius:12px;
-border:3px solid rgba(255,255,255,.75);
-box-shadow:0 6px 18px rgba(0,0,0,.25);flex:none;
-}
-@keyframes scroll{from{transform:translateX(0)}to{transform:translateX(-50%)}}
-
-/* village scene */
-.village{position:absolute;left:0;right:0;bottom:0;width:100%;height:auto;
-max-height:50%;opacity:.22;pointer-events:none;z-index:1}
-
-/* ---------- BUTTONS ---------- */
-.btn{display:inline-block;padding:.72rem 1.4rem;border-radius:9px;text-decoration:none;
-font-weight:700;font-size:.9rem;border:2px solid transparent;cursor:pointer;transition:.18s}
-.btn:hover{transform:translateY(-2px);box-shadow:0 10px 20px rgba(11,61,38,.25)}
-.btn-primary{background:var(--yellow);color:var(--green-deep)}
-.btn-outline{background:transparent;color:#fff;border-color:#fff}
-.btn-outline:hover{background:rgba(255,255,255,.18)}
-.section .btn-outline{color:var(--green);border-color:var(--green)}
-.section .btn-outline:hover{background:var(--mint)}
-
-/* ---------- SECTIONS ---------- */
-.section{max-width:1140px;margin:0 auto;padding:3.4rem 1.4rem}
-.section.alt{background:linear-gradient(180deg,#fff 0%,var(--mint) 100%);max-width:none}
-.section.alt > .inner{max-width:1140px;margin:0 auto}
-.section h2{font-size:1.72rem;color:var(--green-deep);margin-bottom:1.6rem;
-position:relative;padding-bottom:.55rem}
-.section h2::after{content:"";position:absolute;left:0;bottom:0;width:74px;height:5px;
-border-radius:3px;background:linear-gradient(90deg,var(--yellow),var(--leaf))}
-.section h3.subhead{color:var(--green-dark);font-size:1.15rem;margin:1.6rem 0 .8rem}
-
-/* ---------- CARDS ---------- */
-.card{background:#fff;border-radius:var(--radius);box-shadow:var(--shadow);
-padding:1.35rem 1.6rem;margin-bottom:1.15rem;border-left:5px solid var(--green)}
-.card h3{color:var(--green-dark);margin-bottom:.5rem;font-size:1.08rem}
-.card ul,.card ol{padding-left:1.25rem;margin-top:.4rem}
-.card li{margin-bottom:.3rem}
-.card a{color:var(--green);font-weight:600}
-.grid-2{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:1.2rem}
-.grid-3{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:1.2rem}
-
-/* ---------- PROGRAMMES ---------- */
-.programme-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(255px,1fr));gap:1.3rem}
-.programme-card{background:#fff;border-radius:var(--radius);overflow:hidden;
-box-shadow:var(--shadow);transition:.22s;display:flex;flex-direction:column;
-border-bottom:5px solid var(--leaf)}
-.programme-card:hover{transform:translateY(-6px);box-shadow:0 16px 36px rgba(11,61,38,.22)}
-.programme-card .thumb{height:170px;overflow:hidden;background:#cfe9d8}
-.programme-card .thumb img{width:100%;height:100%;object-fit:cover;transition:transform .35s}
-.programme-card:hover .thumb img{transform:scale(1.06)}
-.programme-card .body{padding:1rem 1.2rem 1.3rem;flex:1}
-.programme-card h3{color:var(--green-deep);font-size:1rem;margin-bottom:.4rem}
-.programme-card p{font-size:.87rem;color:var(--muted)}
-
-/* ---------- THEORY OF CHANGE ---------- */
-.toc{display:flex;flex-wrap:wrap;align-items:center;gap:.55rem;margin-top:.6rem}
-.toc-stage{background:var(--mint);color:var(--green-deep);font-weight:700;font-size:.82rem;
-padding:.62rem 1rem;border-radius:9px;border-bottom:3px solid var(--green)}
-.toc-stage.impact{background:var(--green);color:#fff;border-bottom-color:var(--yellow)}
-.toc .arrow{color:var(--green);font-weight:800;font-size:1.1rem}
-
-/* ---------- SPLIT IMAGE ---------- */
-.split{display:grid;grid-template-columns:1fr 1fr;gap:1.6rem;align-items:start}
-.split .pic{border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow);
-min-height:320px;background:linear-gradient(135deg,var(--mint),#cfe9d8);
-display:flex;align-items:center;justify-content:center}
-.split .pic img{width:100%;height:100%;object-fit:cover}
-
-/* ---------- FORM ---------- */
-.contact-form label{display:block;margin-bottom:.8rem;font-size:.85rem;
-font-weight:700;color:var(--green-dark)}
-.contact-form input,.contact-form textarea{width:100%;margin-top:.3rem;padding:.6rem .75rem;
-border:2px solid #cfe3d7;border-radius:8px;font:inherit;background:#fbfefc}
-.contact-form input:focus,.contact-form textarea:focus{outline:none;border-color:var(--green)}
-
-/* ---------- DOCUMENT LIBRARY ---------- */
-.featured-docs{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));
-gap:1.4rem;margin-bottom:2.2rem}
-.doc-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
-gap:1.2rem;margin-bottom:2rem}
-.doc-group-title{color:var(--green-dark);font-size:1.15rem;margin:1.8rem 0 1rem;
-padding-bottom:.3rem;border-bottom:2px dashed #cfe3d7}
-.doc-card{position:relative;background:#fff;border-radius:var(--radius);
-box-shadow:var(--shadow);padding:1.3rem 1.4rem 1.4rem;
-border-top:4px solid var(--green);display:flex;flex-direction:column;transition:.2s}
-.doc-card:hover{transform:translateY(-3px);box-shadow:0 12px 28px rgba(11,61,38,.18)}
-.doc-card--featured{border-top:5px solid var(--yellow);
-background:linear-gradient(180deg,#fff 0%,#fbfefc 100%)}
-.doc-badge{position:absolute;top:.9rem;right:.9rem;background:var(--green);color:#fff;
-font-size:.68rem;font-weight:800;letter-spacing:.05em;padding:.2rem .5rem;border-radius:6px}
-.doc-card--featured .doc-badge{background:var(--yellow);color:var(--green-deep)}
-.doc-body{display:flex;flex-direction:column;flex:1}
-.doc-card h3{color:var(--green-deep);font-size:1.05rem;margin-bottom:.45rem;padding-right:3rem}
-.doc-card h4{color:var(--green-dark);font-size:.96rem;margin-bottom:.4rem;padding-right:3rem}
-.doc-card p{font-size:.86rem;color:var(--muted);margin-bottom:.6rem;flex:1}
-.doc-meta{font-size:.75rem !important;color:#7a8c80 !important;font-weight:600;
-letter-spacing:.03em;text-transform:uppercase;margin-bottom:.8rem !important}
-.doc-card .btn{align-self:flex-start;margin-top:auto;font-size:.82rem;padding:.55rem 1.1rem}
-.doc-card .btn-outline{color:var(--green);border-color:var(--green)}
-.doc-card .btn-outline:hover{background:var(--mint)}
-
-/* ---------- IMPACT MARQUEE ---------- */
-.impact-marquee-wrap{
-overflow:hidden;width:100%;margin-top:1.2rem;border-radius:var(--radius);
-mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent);
--webkit-mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent);
-}
-.impact-marquee{display:flex;gap:.9rem;width:max-content;animation:scroll 40s linear infinite}
-.impact-marquee:hover{animation-play-state:paused}
-.impact-marquee img{
-width:260px;height:170px;object-fit:cover;border-radius:12px;
-box-shadow:var(--shadow);border:3px solid #fff;flex:none;
-}
-
-/* ---------- FOOTER ---------- */
-.site-footer{background:linear-gradient(135deg,var(--green-deep),var(--green-dark));
-color:#d6e9dd;padding:2.6rem 1.4rem 1rem}
-.footer-grid{max-width:1140px;margin:0 auto;display:grid;
-grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:1.8rem;align-items:start}
-.site-footer h4{color:var(--yellow);margin-bottom:.6rem;font-size:.95rem}
-.site-footer ul{list-style:none}
-.site-footer li{margin-bottom:.3rem}
-.site-footer a{text-decoration:none;font-size:.86rem;opacity:.9}
-.site-footer a:hover{color:var(--yellow);opacity:1}
-.footer-logo{width:64px;height:auto;margin-bottom:.6rem}
-.copyright{text-align:center;margin-top:2rem;padding-top:1rem;
-border-top:1px solid rgba(255,255,255,.18);font-size:.77rem;opacity:.75}
-
-/* ---------- MOBILE ---------- */
-@media(max-width:920px){
-.nav-toggle{display:block}
-.main-nav{display:none;width:100%}
-.main-nav.open{display:block}
-.main-nav ul{flex-direction:column}
-.dropdown{position:static;box-shadow:none;border:none;border-left:3px solid var(--yellow);
-border-radius:0;padding-left:.8rem;display:none}
-.has-dropdown:hover .dropdown{display:none}
-.has-dropdown.open .dropdown{display:block}
-.split{grid-template-columns:1fr}
-.hero-stats{gap:1.6rem}
-.marquee img{width:180px;height:120px}
-.impact-marquee img{width:200px;height:130px}
-.featured-docs,.doc-grid{grid-template-columns:1fr}
-}
-</style>
-</head>
-<body>
-
-<!-- ================= HEADER ================= -->
-<header class="site-header">
-<a href="#home" class="logo">
-<svg class="logo-svg" viewBox="0 0 100 118" aria-label="EGI logo">
-<path d="M50 4 L92 21 V58 C92 86 72 105 50 113 C28 105 8 86 8 58 V21 Z"
-fill="#cfe6f5" stroke="#e8b422" stroke-width="7" stroke-linejoin="round"/>
-<g stroke="#e8b422" stroke-width="3" stroke-linecap="round">
-<line x1="50" y1="14" x2="50" y2="23"/>
-<line x1="33" y1="20" x2="37" y2="28"/>
-<line x1="67" y1="20" x2="63" y2="28"/>
-<line x1="22" y1="33" x2="29" y2="38"/>
-<line x1="78" y1="33" x2="71" y2="38"/>
-</g>
-<circle cx="50" cy="45" r="17" fill="#f2c33c"/>
-<circle cx="50" cy="66" r="24" fill="#7fb6dd" stroke="#1f6fb2" stroke-width="4"/>
-<g stroke="#1f6fb2" stroke-width="2.6" fill="none">
-<ellipse cx="50" cy="66" rx="10" ry="24"/>
-<line x1="26" y1="66" x2="74" y2="66"/>
-<path d="M30 54 H70"/>
-<path d="M30 78 H70"/>
-</g>
-</svg>
-<div class="logo-text">
-<strong>Empower Generations International</strong>
-<span>It takes a whole village to raise a child</span>
-</div>
-</a>
-<button class="nav-toggle" aria-label="Menu">☰</button>
-<nav class="main-nav">
-<ul>
-<li><a href="#home">Home</a></li>
-<li class="has-dropdown"><a href="#about">About Us</a>
-<ul class="dropdown">
-<li><a href="#who">Who We Are</a></li>
-<li><a href="#village">The Village Principle</a></li>
-<li><a href="#vision">Vision, Mission & Values</a></li>
-<li><a href="#history">Our History</a></li>
-<li><a href="#philosophy">Guiding Philosophy</a></li>
-<li><a href="#corefocus">Core Focus</a></li>
-<li><a href="#governance">Governance</a></li>
-</ul>
-</li>
-<li class="has-dropdown"><a href="#programmes">Programmes</a>
-<ul class="dropdown">
-<li><a href="#ecd">Early Childhood Development</a></li>
-<li><a href="#family">Community, Family & Youth</a></li>
-<li><a href="#training">Training Systems</a></li>
-<li><a href="#wash">WASH</a></li>
-<li><a href="#environment">Environment & Green Energy</a></li>
-<li><a href="#crosscutting">Cross-Cutting Programmes</a></li>
-</ul>
-</li>
-<li><a href="#approach">Our Approach</a></li>
-<li><a href="#impact">Impact</a></li>
-<li><a href="#where">Where We Work</a></li>
-<li><a href="#involved">Get Involved</a></li>
-<li><a href="#resources">Resources</a></li>
-<li><a href="#safeguarding">Safeguarding</a></li>
-<li><a href="#contact">Contact</a></li>
-</ul>
-</nav>
-</header>
-
-<!-- ================= HERO ================= -->
-<section id="home" class="hero">
-<svg class="village" viewBox="0 0 800 260" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
-<path d="M0 150 Q120 112 240 150 T480 150 T720 145 T800 152 V260 H0 Z" fill="#7ac143" opacity=".45"/>
-<path d="M0 182 Q160 148 320 182 T640 182 T800 180 V260 H0 Z" fill="#3f8b3a" opacity=".55"/>
-<rect y="205" width="800" height="55" fill="#2c6b33" opacity=".85"/>
-<rect x="72" y="122" width="118" height="78" fill="#f3e4c6"/>
-<polygon points="58,122 131,80 204,122" fill="#b5651d"/>
-<rect x="118" y="158" width="26" height="42" fill="#8a5a2b"/>
-<rect x="86" y="136" width="24" height="22" fill="#a8d5e5" stroke="#8a5a2b" stroke-width="2"/>
-<rect x="244" y="142" width="10" height="58" fill="#7a4b22"/>
-<circle cx="249" cy="132" r="26" fill="#4f9c3d"/>
-<circle cx="228" cy="146" r="18" fill="#5cae47"/>
-<circle cx="270" cy="146" r="18" fill="#5cae47"/>
-<g fill="none" stroke-width="9" stroke-linecap="round">
-<path d="M320 205 A80 80 0 0 1 480 205" stroke="#e8556d"/>
-<path d="M334 205 A66 66 0 0 1 466 205" stroke="#f5c518"/>
-<path d="M348 205 A52 52 0 0 1 452 205" stroke="#5cb85c"/>
-<path d="M362 205 A38 38 0 0 1 438 205" stroke="#3d8fd1"/>
-</g>
-<g stroke="#6b4a2a" stroke-width="5" stroke-linecap="round">
-<line x1="540" y1="112" x2="540" y2="205"/>
-<line x1="648" y1="112" x2="648" y2="205"/>
-<line x1="530" y1="112" x2="658" y2="112"/>
-</g>
-<g stroke="#9aa0a6" stroke-width="2.5">
-<line x1="566" y1="114" x2="566" y2="172"/>
-<line x1="622" y1="114" x2="622" y2="172"/>
-</g>
-<rect x="558" y="172" width="72" height="7" rx="3" fill="#8a5a2b"/>
-<circle cx="578" cy="152" r="9" fill="#f2c33c"/>
-<rect x="571" y="161" width="14" height="14" rx="4" fill="#e8556d"/>
-<circle cx="610" cy="152" r="9" fill="#f2c33c"/>
-<rect x="603" y="161" width="14" height="14" rx="4" fill="#3d8fd1"/>
-<ellipse cx="722" cy="228" rx="72" ry="18" fill="#6fb8e0" opacity=".9"/>
-</svg>
-
-<h1>It takes a whole village to raise a child</h1>
-<p>EGI strengthens the village's capacity to raise the child — empowering families, equipping educators, mobilising communities and connecting local systems.</p>
-<div class="hero-actions">
-<a class="btn btn-primary" href="#involved">Donate</a>
-<a class="btn btn-outline" href="#involved">Partner with Us</a>
-<a class="btn btn-outline" href="#about">Learn More</a>
-</div>
-<div class="hero-stats">
-<div class="stat"><strong>40+</strong><span>Years of experience</span></div>
-<div class="stat"><strong>6</strong><span>Programme areas</span></div>
-<div class="stat"><strong>2</strong><span>Continents</span></div>
-</div>
-
-<div class="marquee-wrap">
-<div class="marquee">
-<img src="https://images.pexels.com/photos/28593055/pexels-photo-28593055.jpeg?auto=compress&cs=tinysrgb&w=600" alt="Children learning in an African classroom">
-<img src="https://source.unsplash.com/26vlm0cVvE4/600x400" alt="Children playing together">
-<img src="https://source.unsplash.com/oSg7-6B10zo/600x400" alt="African children smiling">
-<img src="https://images.pexels.com/photos/2570439/pexels-photo-2570439.jpeg?auto=compress&cs=tinysrgb&w=600" alt="Clean water in cupped hands">
-<img src="https://images.pexels.com/photos/3184291/pexels-photo-3184291.jpeg?auto=compress&cs=tinysrgb&w=600" alt="Teacher helping a student">
-<img src="https://source.unsplash.com/bs2Ba7t69mM/600x400" alt="Environmental conservation">
-<img src="https://images.pexels.com/photos/13799233/pexels-photo-13799233.jpeg?auto=compress&cs=tinysrgb&w=600" alt="Child in a community garden">
-<img src="https://images.pexels.com/photos/2675050/pexels-photo-2675050.jpeg?auto=compress&cs=tinysrgb&w=600" alt="Classroom ready for learning">
-<img src="https://images.pexels.com/photos/28593055/pexels-photo-28593055.jpeg?auto=compress&cs=tinysrgb&w=600" alt="">
-<img src="https://source.unsplash.com/26vlm0cVvE4/600x400" alt="">
-<img src="https://source.unsplash.com/oSg7-6B10zo/600x400" alt="">
-<img src="https://images.pexels.com/photos/2570439/pexels-photo-2570439.jpeg?auto=compress&cs=tinysrgb&w=600" alt="">
-<img src="https://images.pexels.com/photos/3184291/pexels-photo-3184291.jpeg?auto=compress&cs=tinysrgb&w=600" alt="">
-<img src="https://source.unsplash.com/bs2Ba7t69mM/600x400" alt="">
-<img src="https://images.pexels.com/photos/13799233/pexels-photo-13799233.jpeg?auto=compress&cs=tinysrgb&w=600" alt="">
-<img src="https://images.pexels.com/photos/2675050/pexels-photo-2675050.jpeg?auto=compress&cs=tinysrgb&w=600" alt="">
-</div>
-</div>
+<div class="card"><h3>Donate</h3><p>Support long-term, sustainable change rather than short-term dependency.</p><a class="btn btn-primary" href="#contact">Donate Now</a></div>
+      <div class="card"><h3>Volunteer</h3><p>Opportunities for trainers, educators, community leaders and specialists.</p></div>
+      <div class="card"><h3>National Organisations</h3><p>Become an EGI National Organisation — see the Franchise Policy (Policy 5).</p></div>
+    </div>
+  </div>
 </section>
 
-<!-- ================= ABOUT ================= -->
-<section id="about" class="section">
-<h2>About Us</h2>
+<!-- ================= RESOURCES ================= -->
+<section id="resources" class="section">
+  <h2>Resources &amp; Publications</h2>
 
-<div id="village" class="card">
-<h3>The Village Principle — "It takes a whole village to raise a child"</h3>
-<p>Responsibility for a child's safe upbringing and opportunities to develop does not rest solely with parents. The family, local community, schools, faith institutions, local leaders, health and social services, and the surrounding environment all contribute to the child's care, safety, learning and development.</p>
-<p>For the local community to provide a child with a safe upbringing and opportunities to develop, it needs knowledge, capacity, resources and support. Parents and guardians need practical guidance. Teachers and schools need skills and tools. EGI community leaders, trained at tertiary level, should have the capacity to lead EGI's comprehensive model programme. Local institutions need to work together, identify risks early and respond to the needs of children and families.</p>
-<p>This is the thinking behind the idea: rather than focusing solely on interventions directed at the child, invest in strengthening the people, relationships and institutions around the child. When the local community is informed, equipped, connected and empowered, it can better provide the care, protection, stimulation, learning opportunities and encouragement that every child needs to flourish. This applies in the African countries where EGI has worked, as well as in Sweden and other countries.</p>
-</div>
+  <div class="featured-docs">
+    <article class="doc-card doc-card--featured">
+      <div class="doc-badge">PDF</div>
+      <div class="doc-body">
+        <h3>EGI Strategic Plan 2026–2041</h3>
+        <p>The full strategic direction, programme priorities, intended results and institutional positioning for 2026–2041.</p>
+        <p class="doc-meta">PDF · Strategic document</p>
+        <a class="btn btn-primary" href="/documents/EGI-Strategic-Plan-2026-2041.pdf" download>Download</a>
+      </div>
+    </article>
 
-<h3 class="subhead">What it means to strengthen the local community</h3>
-<div class="grid-3">
-<div class="card"><h3>Strengthening families & caregivers</h3><p>Give parents, guardians and caregivers the knowledge, confidence and practical support to provide nurturing care and meet children's developmental needs.</p></div>
-<div class="card"><h3>Supporting teachers & schools</h3><p>Build the capacity of teachers and school communities to provide safe, inclusive, stimulating and high-quality learning environments, starting in early childhood.</p></div>
-<div class="card"><h3>Mobilising communities</h3><p>Engage community and faith leaders, women, young people, older people and other local stakeholders to promote children's well-being, protection, participation and inclusion.</p></div>
-<div class="card"><h3>Connecting local services</h3><p>Encourage coordination between education, health, nutrition, child protection and social support services so that children and families are not left to navigate fragmented systems alone.</p></div>
-<div class="card"><h3>Building local ownership</h3><p>Recognise communities as active partners and problem-solvers. Build on local knowledge, relationships and resources, while connecting communities with the wider support they need.</p></div>
-</div>
+    <article class="doc-card doc-card--featured">
+      <div class="doc-badge">PDF</div>
+      <div class="doc-body">
+        <h3>Governance, Policy &amp; Safeguarding Framework</h3>
+        <p>The companion framework defining mandatory implementation, compliance and safeguarding requirements.</p>
+        <p class="doc-meta">PDF · Framework document</p>
+        <a class="btn btn-primary" href="/documents/EGI-Governance-Policy-Framework.pdf" download>Download</a>
+      </div>
+    </article>
+  </div>
 
-<div id="who" class="card">
-<h3>Who We Are</h3>
-<p>EGI is a non-profit, non-governmental and religiously independent organisation that works with education and capacity development. The organisation's goal is to support institutions, organisations and governments in developing programmes that promote community development, reduce poverty and improve the living conditions of children, young people and families.</p>
-<p>EGI is a system-building and capacity-development institution, not a short-term implementing agency. Built on decades of practical experience, professional continuity and trusted partnerships across Africa and Europe, we work with families, teachers, youth, community leaders, institutions and local partners.</p>
-</div>
+  <h3 class="doc-group-title">Annexes</h3>
+  <div class="doc-grid">
+    <article class="doc-card">
+      <div class="doc-badge">PDF</div>
+      <div class="doc-body">
+        <h4>Annex 1 – Theory of Change</h4>
+        <p>The complete causal pathway from resources and activities to long-term impact.</p>
+        <p class="doc-meta">PDF · Annex</p>
+        <a class="btn btn-outline" href="/documents/Annex-1-Theory-of-Change.pdf" download>Download</a>
+      </div>
+    </article>
+    <article class="doc-card">
+      <div class="doc-badge">PDF</div>
+      <div class="doc-body">
+        <h4>Annex 2 – Logical Framework</h4>
+        <p>Objectives, outcomes, outputs, indicators, means of verification and responsibilities.</p>
+        <p class="doc-meta">PDF · Annex</p>
+        <a class="btn btn-outline" href="/documents/Annex-2-Logical-Framework.pdf" download>Download</a>
+      </div>
+    </article>
+    <article class="doc-card">
+      <div class="doc-badge">PDF</div>
+      <div class="doc-body">
+        <h4>Annex 3 – MEAL Framework</h4>
+        <p>Monitoring, Evaluation, Accountability and Learning system for continuous improvement.</p>
+        <p class="doc-meta">PDF · Annex</p>
+        <a class="btn btn-outline" href="/documents/Annex-3-MEAL-Framework.pdf" download>Download</a>
+      </div>
+    </article>
+    <article class="doc-card">
+      <div class="doc-badge">PDF</div>
+      <div class="doc-body">
+        <h4>Annex 4 – Policies &amp; Safeguarding Standards</h4>
+        <p>Full versions of EGI's organisational, ethical, safeguarding and integrity policies.</p>
+        <p class="doc-meta">PDF · Annex</p>
+        <a class="btn btn-outline" href="/documents/Annex-4-Policies-Safeguarding.pdf" download>Download</a>
+      </div>
+    </article>
+  </div>
 
-<div id="vision" class="card">
-<h3>Vision, Mission & Core Values</h3>
-<p><strong>Vision:</strong> A world where children and young people develop into peaceful and creative individuals, realise their potential and contribute positively to the development of society.</p>
-<p><strong>Mission:</strong> To support governments, institutions, communities and organisations in developing community-based, educational, capacity-building and sustainable holistic programmes for children, young people and their families.</p>
-<h4>Core Values</h4>
-<ul>
-<li><strong>Participatory democracy:</strong> Members actively participate in decision-making through both representative and direct democracy.</li>
-<li><strong>Integrity:</strong> We take responsibility and act openly, transparently and ethically in everything we do.</li>
-<li><strong>Collaboration:</strong> We achieve more together through partnerships based on mutual respect.</li>
-<li><strong>Innovation:</strong> We use creative and evidence-based ways of working to meet complex challenges.</li>
-<li><strong>Cooperation and common goals:</strong> We promote collaboration and a common direction to achieve sustainable results.</li>
-<li><strong>Sustainability:</strong> We build long-term local capacity instead of creating short-term dependency.</li>
-</ul>
-</div>
-
-<div id="history" class="card">
-<h3>Our History</h3>
-<p>EGI's activities began in <strong>1985 in South Sudan</strong> with the aim of improving the living conditions of children and young people. In <strong>2001</strong>, the work was continued in Sweden through the Children's Future Foundation, on the initiative of Avelino Androga Said, Barbro Wallhäger and Roland Nelson, in collaboration with resource persons Margret Kabiru, Anne Njenga and Martin Banzaf. In <strong>2004</strong>, the non-profit organisation <strong>Youth Kids International (YKI)</strong> was formed. On <strong>31 March 2025</strong>, the organisation changed its name to <strong>Empower Generations International (EGI)</strong>, headquartered in Täby, Sweden.</p>
-<p>In <strong>October 2025</strong>, Youth Kids South Sudan (YKSS) became <strong>Empower Generations International South Sudan (EGISS)</strong>. In the same spirit, Youth Kids South Africa (YKSA) and Youth Kids Ghana (YKG) became <strong>EGISA</strong> and <strong>EGIG</strong> respectively.</p>
-<p>EGI's greatest strength is our dynamic and multicultural team of experts — both new employees and people who have been engaged since the organisation's inception. Team members bring commitment, innovation and hands-on experience to each initiative.</p>
-<p>EGI's <strong>ECDE leaders programme</strong> was initially implemented in collaboration with the <strong>National Centre for Early Childhood Education (NACECE)</strong> at the Kenya Institute of Education and forms the basis of the organisation's tertiary-level training programmes. EGI's educational materials have been incorporated into <strong>national ECD programmes in Ghana, South Sudan, Sudan, Kenya and South Africa</strong>, as well as in other African countries, the Middle East and South America.</p>
-</div>
-
-<div id="philosophy" class="card">
-<h3>Guiding Philosophy</h3>
-<p>Capacity development is at the core of EGI's programmes. EGI sees capacity development as a long-term commitment that requires perseverance, continuity and commitment. The work includes continuous follow-up, evaluation and support, so that participants are given the tools and conditions needed to develop and achieve their goals.</p>
-<p><strong>Vygotsky's perspective:</strong> EGI's approach is based on Vygotsky's socio-cultural and historical perspective, where knowledge is developed through meaningful interaction between people. Children, young people, parents, relatives, educators and others in the local community actively participate in this joint learning process.</p>
-<p><strong>Empowering all generations:</strong> EGI's fundamental mission is to empower people of all ages so that they can contribute to change for themselves, their families and their communities. Through shared responsibility and participation, stronger and more resilient societies are created.</p>
-<p><strong>Democracy:</strong> Democratic values permeate all of EGI's activities, from early childhood programmes to community and leadership initiatives.</p>
-<p><strong>Participatory training methods:</strong> All training programmes are based on participatory and experiential approaches. The participatory approach encourages active engagement and gives participants greater responsibility for their own learning.</p>
-<p><strong>Partnership:</strong> EGI works in long-term partnerships with civil society, authorities and institutions, based on clear agreements, mutual respect and shared responsibility.</p>
-<p><strong>Creating participation and ownership:</strong> Participants' participation and sense of ownership are crucial for the sustainability of the programmes.</p>
-<p><strong>Self-help and resilience:</strong> EGI promotes sustainable development through self-help, capacity development and continuous support.</p>
-<p><strong>Innovation:</strong> EGI uses innovative and flexible ways of working based on research, experience and new approaches.</p>
-<p><strong>Building on people's strengths:</strong> EGI empowers people by making visible and building on their knowledge, experiences and cultural resources.</p>
-<p><strong>Christian values and principles:</strong> EGI's core values include love, compassion, courage, respect, forgiveness, honesty, gratitude, faith, hope, humility, integrity and justice.</p>
-<p><strong>Strengthening the capacity of leaders:</strong> EGI empowers leaders because they have a central role in driving change in their communities and organisations.</p>
-<p><strong>Teamwork:</strong> EGI sees well-functioning teamwork as a prerequisite for successful programmes.</p>
-<p><strong>Conflict management:</strong> EGI's conflict management is based on respect for the different opinions of group members, with an open and respectful climate of dialogue.</p>
-<p><strong>Personal development:</strong> EGI is convinced that people develop best when they have good self-esteem and strong self-confidence.</p>
-</div>
-
-<div id="corefocus" class="card">
-<h3>Core Focus</h3>
-<p>EGI's core values guide the organisation's work in accordance with the following documents and principles:</p>
-<ul>
-<li><strong>Rights-based approach:</strong> EGI complies with the UN Convention on the Rights of the Child and Swedish legislation on the rights of children and families. A human rights-based approach is the basis for all activities.</li>
-<li><strong>2030 Agenda:</strong> EGI's programmes and projects are consistent with the 2030 Agenda and clearly focused on relevant goals and targets.</li>
-<li><strong>UN Universal Declaration of Human Rights:</strong> EGI recognises the importance of human rights and ensures that they are respected in all programmes, including freedom of opinion and expression (Article 19) and non-discrimination (Article 2).</li>
-<li><strong>UN Convention on the Rights of the Child:</strong> EGI prioritises the Convention's principles and applies them in all activities, including the child's right to freely express their views (Article 12).</li>
-<li><strong>Children's and young people's competence and abilities:</strong> Children and young people are competent and creative, with a natural desire to learn. They are important agents of change, and their voices are crucial.</li>
-<li><strong>Strengthening families:</strong> The family is the fundamental unit of society and must be strengthened so that it can contribute to positive change.</li>
-<li><strong>Education:</strong> Education is a key to success and prosperity. It improves people's opportunities and strengthens their ability to contribute to a forward-looking society.</li>
-<li><strong>Civil society capacity development:</strong> An important part of development work is to broaden and strengthen the capacity of various actors in civil society.</li>
-</ul>
-</div>
-
-<div id="governance" class="card">
-<h3>Governance</h3>
-<p>EGI's governance structure includes:</p>
-<ul>
-<li><strong>General Assembly</strong></li>
-<li><strong>International Board</strong></li>
-<li><strong>Executive Board / Director</strong></li>
-<li><strong>National Organisation Boards and Management Teams</strong></li>
-</ul>
-<p>EGI International retains oversight of programme quality, intellectual property and strategic direction. National Organisations lead contextualised implementation in accordance with common policies, bylaws and franchise agreements.</p>
-</div>
+  <h3 class="doc-group-title">Policies (Short Versions)</h3>
+  <div class="doc-grid">
+    <article class="doc-card">
+      <div class="doc-badge">PDF</div>
+      <div class="doc-body">
+        <h4>Policy 1 – Child Safeguarding</h4>
+        <p>EGI's commitment to protecting children and young people in all programmes.</p>
+        <p class="doc-meta">PDF · Policy</p>
+        <a class="btn btn-outline" href="/documents/Policy-1-Child-Safeguarding.pdf" download>Download</a>
+      </div>
+    </article>
+    <article class="doc-card">
+      <div class="doc-badge">PDF</div>
+      <div class="doc-body">
+        <h4>Policy 2 – Code of Conduct</h4>
+        <p>Core standards, professional conduct and safeguarding commitments for all EGI representatives.</p>
+        <p class="doc-meta">PDF · Policy</p>
+        <a class="btn btn-outline" href="/documents/Policy-2-Code-of-Conduct.pdf" download>Download</a>
+      </div>
+    </article>
+    <article class="doc-card">
+      <div class="doc-badge">PDF</div>
+      <div class="doc-body">
+        <h4>Policy 3 – Anti-Fraud</h4>
+        <p>Preventive measures, reporting, whistleblowing and investigation of fraud and corruption.</p>
+        <p class="doc-meta">PDF · Policy</p>
+        <a class="btn btn-outline" href="/documents/Policy-3-Anti-Fraud.pdf" download>Download</a>
+      </div>
+    </article>
+    <article class="doc-card">
+      <div class="doc-badge">PDF</div>
+      <div class="doc-body">
+        <h4>Policy 4 – Inclusion &amp; Non-Discrimination</h4>
+        <p>Principles and practical commitments for inclusive, non-discriminatory programming.</p>
+        <p class="doc-meta">PDF · Policy</p>
+        <a class="btn btn-outline" href="/documents/Policy-4-Inclusion-Non-Discrimination.pdf" download>Download</a>
+      </div>
+    </article>
+    <article class="doc-card">
+      <div class="doc-badge">PDF</div>
+      <div class="doc-body">
+        <h4>Policy 5 – Franchise Policy</h4>
+        <p>Rules for National Organisations using EGI materials, programmes and the learning platform.</p>
+        <p class="doc-meta">PDF · Policy</p>
+        <a class="btn btn-outline" href="/documents/Policy-5-Franchise.pdf" download>Download</a>
+      </div>
+    </article>
+  </div>
 </section>
 
-<!-- ================= PROGRAMMES ================= -->
-<section id="programmes" class="section alt">
-<div class="inner">
-<h2>Our Programmes</h2>
-<div class="programme-grid">
-
-<article id="ecd" class="programme-card">
-<div class="thumb">
-<img src="https://images.pexels.com/photos/28593055/pexels-photo-28593055.jpeg?auto=compress&cs=tinysrgb&w=600" alt="Early childhood classroom">
-</div>
-<div class="body">
-<h3>Early Childhood Development</h3>
-<p>Comprehensive ECD from conception to eight years, including children with special needs, parental involvement and teacher training.</p>
-</div>
-</article>
-
-<article id="family" class="programme-card">
-<div class="thumb">
-<img src="https://images.pexels.com/photos/13799233/pexels-photo-13799233.jpeg?auto=compress&cs=tinysrgb&w=600" alt="Family and youth">
-</div>
-<div class="body">
-<h3>Community, Family & Youth</h3>
-<p>Empowering community leaders, youth and families to become agents of change.</p>
-</div>
-</article>
-
-<article id="training" class="programme-card">
-<div class="thumb">
-<img src="https://images.pexels.com/photos/3184291/pexels-photo-3184291.jpeg?auto=compress&cs=tinysrgb&w=600" alt="Teacher training">
-</div>
-<div class="body">
-<h3>Training Systems</h3>
-<p>Certificate, diploma and degree-level pathways for teachers, mentors and ECD trainers, with universities and national institutions.</p>
-</div>
-</article>
-
-<article id="wash" class="programme-card">
-<div class="thumb">
-<img src="https://images.pexels.com/photos/2570439/pexels-photo-2570439.jpeg?auto=compress&cs=tinysrgb&w=600" alt="Clean water">
-</div>
-<div class="body">
-<h3>WASH</h3>
-<p>Water, sanitation and hygiene integrated into model programmes, communities and all training.</p>
-</div>
-</article>
-
-<article id="environment" class="programme-card">
-<div class="thumb">
-<img src="https://source.unsplash.com/bs2Ba7t69mM/600x400" alt="Environment and green energy">
-</div>
-<div class="body">
-<h3>Environment & Green Energy</h3>
-<p>Conservation, STEM learning, renewable energy and climate resilience.</p>
-</div>
-</article>
-
-<article id="crosscutting" class="programme-card">
-<div class="thumb">
-<img src="https://source.unsplash.com/oSg7-6B10zo/600x400" alt="Community cross-cutting programmes">
-</div>
-<div class="body">
-<h3>Cross-Cutting Programmes</h3>
-<p>Peace promotion, agriculture and nutrition, sport and creativity, vocational training, counselling and life skills.</p>
-</div>
-</article>
-
-</div>
-</div>
+<!-- ================= SAFEGUARDING ================= -->
+<section id="safeguarding" class="section alt">
+  <div class="inner">
+    <h2>Safeguarding &amp; Accountability</h2>
+    <div class="card">
+      <ul>
+        <li>Commitment to child safeguarding and protection</li>
+        <li>Code of Conduct and anti-corruption commitments</li>
+        <li>Inclusion and non-discrimination principles</li>
+        <li>Confidential whistleblowing mechanism</li>
+      </ul>
+      <a class="btn btn-primary" href="#contact">Report a Concern</a>
+    </div>
+  </div>
 </section>
 
-<!-- ================= APPROACH ================= -->
-<section id="approach" class="section">
-<h2>Our Approach</h2>
-<div class="card">
-<h3>Model-Programme Logic</h3>
-<p>EGI develops, validates and refines high-quality model programmes first, then adapts and replicates them through structured partnerships, National Organisations and a shared digital learning platform. The model programme can be adapted and implemented in different countries and operating environments.</p>
-</div>
-<div class="grid-2">
-<div class="card"><h3>Pillar 1 — Learning Materials</h3><p>Books, curricula and training materials embedded within national systems as a shared quality standard.</p></div>
-<div class="card"><h3>Pillar 2 — Community Leaders</h3><p>A multiplier model where trained leaders train teachers, mentor practitioners and support curricula.</p></div>
-</div>
-<div class="card">
-<h3>Theory of Change</h3>
-<div class="toc">
-<span class="toc-stage">Resources</span><span class="arrow">→</span>
-<span class="toc-stage">Activities</span><span class="arrow">→</span>
-<span class="toc-stage">Outputs</span><span class="arrow">→</span>
-<span class="toc-stage">Outcomes</span><span class="arrow">→</span>
-<span class="toc-stage impact">Impact</span>
-</div>
-</div>
+<!-- ================= CONTACT ================= -->
+<section id="contact" class="section">
+  <h2>Contact Us</h2>
+  <div class="grid-2">
+    <div class="card">
+      <h3>Get in Touch</h3>
+      <p><strong>Address:</strong> Klippvägen 10, 187 50 Täby, Sweden</p>
+      <p><strong>Email:</strong> info@youthkids.se</p>
+      <p><strong>Tel/WhatsApp:</strong> +46 731 598 942</p>
+      <p><strong>Website:</strong> egint.org</p>
+      <p><strong>Registration number in Sweden:</strong> 802418-8651</p>
+    </div>
+    <form class="card contact-form" id="contactForm">
+      <h3>Send a Message</h3>
+      <label>Name<input type="text" required></label>
+      <label>Email<input type="email" required></label>
+      <label>Message<textarea rows="4" required></textarea></label>
+      <button class="btn btn-primary" type="submit">Send</button>
+    </form>
+  </div>
 </section>
 
-<!-- ================= IMPACT ================= -->
-<section id="impact" class="section alt">
-<div class="inner">
-<h2>Our Impact</h2>
+<!-- ================= FOOTER ================= -->
+<footer class="site-footer">
+  <div class="footer-grid">
+    <div>
+      <svg class="footer-logo" viewBox="0 0 100 118" aria-hidden="true">
+        <path d="M50 4 L92 21 V58 C92 86 72 105 50 113 C28 105 8 86 8 58 V21 Z"
+              fill="#cfe6f5" stroke="#e8b422" stroke-width="7" stroke-linejoin="round"/>
+        <circle cx="50" cy="45" r="17" fill="#f2c33c"/>
+        <circle cx="50" cy="66" r="24" fill="#7fb6dd" stroke="#1f6fb2" stroke-width="4"/>
+        <g stroke="#1f6fb2" stroke-width="2.6" fill="none">
+          <ellipse cx="50" cy="66" rx="10" ry="24"/>
+          <line x1="26" y1="66" x2="74" y2="66"/>
+        </g>
+      </svg>
+      <h4>Empower Generations International</h4>
+      <p style="font-size:.86rem;opacity:.85">It takes a whole village to raise a child.</p>
+    </div>
+    <div>
+      <h4>Quick Links</h4>
+      <ul><li><a href="#about">About Us</a></li><li><a href="#programmes">Programmes</a></li><li><a href="#impact">Impact</a></li><li><a href="#involved">Get Involved</a></li><li><a href="#resources">Resources</a></li></ul>
+    </div>
+    <div>
+      <h4>Contact</h4>
+      <ul>
+        <li>Klippvägen 10, 187 50 Täby</li>
+        <li>info@youthkids.se</li>
+        <li>+46 731 598 942</li>
+        <li>Org. nr 802418-8651</li>
+      </ul>
+    </div>
+    <div>
+      <h4>Legal</h4>
+      <ul><li><a href="#">Privacy Policy</a></li><li><a href="#">Cookie Policy</a></li><li><a href="#safeguarding">Safeguarding</a></li></ul>
+    </div>
+  </div>
+  <p class="copyright">&copy; Empower Generations International EGI · egint.org</p>
+</footer>
 
-<div class="card">
-<h3>The change we want to see</h3>
-<p>A child should not have to depend on their circumstances to grow up safe, healthy, confident and ready to learn. The quality of a child's opportunities should not be determined solely by the circumstances into which they are born. By investing in families, educators, community structures and local services, we can help create environments where children are protected, valued, included and supported to reach their full potential.</p>
-<p>The aim is not to shift responsibility away from parents or replace government and formal institutions, but to strengthen the support network around every child so that each part of the local community can fulfil its role effectively.</p>
-<p>EGI invests not only in the child; we invest in the local community that shapes the child. This shifts the perspective from seeing children's development as a service provided to individual children to understanding it as a shared community responsibility. It requires long-term investment in the capacities, systems and relationships that make a supportive local community possible.</p>
-</div>
+<script>
+const navToggle = document.querySelector('.nav-toggle');
+const mainNav = document.querySelector('.main-nav');
+navToggle.addEventListener('click', () => mainNav.classList.toggle('open'));
 
-<div class="grid-2">
-<div class="card">
-<h3>Expected Impact</h3>
-<ul>
-<li>More children ready for school and life</li>
-<li>Families gain knowledge, confidence and support</li>
-<li>Teachers and leaders receive training and mentoring</li>
-<li>Communities improve health, hygiene and resilience</li>
-<li>Children protected from exclusion and violence</li>
-</ul>
-</div>
-<div class="card">
-<h3>How we measure it</h3>
-<p>EGI's most important results are assessed on the basis of the changes that the programmes contribute to for children, young people, parents and leaders. Follow-up covers participants' knowledge and skills, self-confidence, continued learning, participation and ability to contribute to change. Results are substantiated through documentation and other follow-up evidence.</p>
-</div>
-</div>
+document.querySelectorAll('.has-dropdown > a').forEach(link => {
+  link.addEventListener('click', e => {
+    if (window.innerWidth <= 920) { e.preventDefault(); link.parentElement.classList.toggle('open'); }
+  });
+});
 
-<!-- ===== IMPACT MARQUEE ===== -->
-<div class="impact-marquee-wrap">
-<div class="impact-marquee">
-<img src="https://images.pexels.com/photos/8613089/pexels-photo-8613089.jpeg?auto=compress&cs=tinysrgb&w=600" alt="Children smiling in a classroom">
-<img src="https://images.pexels.com/photos/8613319/pexels-photo-8613319.jpeg?auto=compress&cs=tinysrgb&w=600" alt="Children learning together">
-<img src="https://images.pexels.com/photos/8422159/pexels-photo-8422159.jpeg?auto=compress&cs=tinysrgb&w=600" alt="Teacher helping a child">
-<img src="https://images.pexels.com/photos/5212345/pexels-photo-5212345.jpeg?auto=compress&cs=tinysrgb&w=600" alt="Happy children playing">
-<img src="https://images.pexels.com/photos/8467418/pexels-photo-8467418.jpeg?auto=compress&cs=tinysrgb&w=600" alt="Community meeting">
-<img src="https://images.pexels.com/photos/4145190/pexels-photo-4145190.jpeg?auto=compress&cs=tinysrgb&w=600" alt="Children reading books">
-<img src="https://images.pexels.com/photos/8612999/pexels-photo-8612999.jpeg?auto=compress&cs=tinysrgb&w=600" alt="Child in a garden">
-<img src="https://images.pexels.com/photos/8422159/pexels-photo-8422159.jpeg?auto=compress&cs=tinysrgb&w=600" alt="Family support">
-<!-- duplicate set for seamless loop -->
-<img src="https://images.pexels.com/photos/8613089/pexels-photo-8613089.jpeg?auto=compress&cs=tinysrgb&w=600" alt="">
-<img src="https://images.pexels.com/photos/8613319/pexels-photo-8613319.jpeg?auto=compress&cs=tinysrgb&w=600" alt="">
-<img src="https://images.pexels.com/photos/8422159/pexels-photo-8422159.jpeg?auto=compress&cs=tinysrgb&w=600" alt="">
-<img src="https://images.pexels.com/photos/5212345/pexels-photo-5212345.jpeg?auto=compress&cs=tinysrgb&w=600" alt="">
-<img src="https://images.pexels.com/photos/8467418/pexels-photo-8467418.jpeg?auto=compress&cs=tinysrgb&w=600" alt="">
-<img src="https://images.pexels.com/photos/4145190/pexels-photo-4145190.jpeg?auto=compress&cs=tinysrgb&w=600" alt="">
-<img src="https://images.pexels.com/photos/8612999/pexels-photo-8612999.jpeg?auto=compress&cs=tinysrgb&w=600" alt="">
-<img src="https://images.pexels.com/photos/8422159/pexels-photo-8422159.jpeg?auto=compress&cs=tinysrgb&w=600" alt="">
-</div>
-</div>
+document.querySelectorAll('a[href^="#"]').forEach(link => {
+  link.addEventListener('click', e => {
+    const id = link.getAttribute('href');
+    if (id.length > 1) {
+      const target = document.querySelector(id);
+      if (target) { e.preventDefault(); target.scrollIntoView({behavior:'smooth'}); mainNav.classList.remove('open'); }
+    }
+  });
+});
 
-</div>
-</section>
+const sections = document.querySelectorAll('section[id]');
+const navLinks = document.querySelectorAll('.main-nav a[href^="#"]');
+window.addEventListener('scroll', () => {
+  let current = '';
+  sections.forEach(s => { if (window.scrollY >= s.offsetTop - 130) current = s.id; });
+  navLinks.forEach(l => l.classList.toggle('active', l.getAttribute('href') === '#' + current));
+});
 
-<!-- ================= WHERE WE WORK ================= -->
-<section id="where" class="section">
-<h2>Where We Work</h2>
-<div class="card">
-<h3>Countries and Communities</h3>
-<p>EGI's programme began in <strong>South Sudan in 1985</strong>. EGI also has national organisations in <strong>South Africa</strong> and <strong>Ghana</strong> and is planning an EGI comprehensive model programme in a slum area in <strong>Kenya</strong>. In addition, EGI is planning an integration programme in <strong>Sweden</strong> and collaborations with <strong>Congo Kinshasa</strong> and other countries.</p>
-<p>EGI plans to create models for EGI Community Centres in some of the world's most vulnerable countries and local communities. These centres will be vibrant, green recreational environments offering capacity development and education for children, young people, parents, teachers, EGI community leaders and the surrounding community. They will serve as role models for other local communities and schools and set new quality standards.</p>
-<p>Our dynamic digital learning platform will present training courses, activities and programmes, offer educational materials, books and resources, and enable exchange initiatives. Qualified EGI community leaders and facilitators lead both local and international initiatives.</p>
-</div>
-</section>
-
-<!-- ================= GET INVOLVED ================= -->
-<section id="involved" class="section alt">
-<div class="inner">
-<h2>Get Involved</h2>
-<div class="grid-3">
-<div class="card"><h3>Partner With Us</h3><p>Donors, foundations, companies, churches, institutions and local partners — we welcome collaboration.</p
+document.getElementById('contactForm').addEventListener('submit', e => {
+  e.preventDefault();
+  alert('Thank you! Your message has been received (demo only).');
+  e.target.reset();
+});
+</script>
+</body>
+</html>
